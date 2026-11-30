@@ -109,7 +109,7 @@ Changes to the other founder's files go through them in the pull request.
 - [x] Repo `workloom-website` created; `main` protected with a ruleset
 - [x] Scaffold Next.js, Tailwind and shadcn/ui; placeholder pages; shared header and footer; `CLAUDE.md` (Eshan)
 - [ ] Connect the repo to hosting and check pull requests get preview links (Apoorva)
-- [ ] Set colours and fonts in the theme; empty header and footer (Apoorva)
+- [x] Set colours and fonts in the theme; empty header and footer (Apoorva)
 
 Done when: each founder has merged one small PR the other approved, and the preview link loads.
 

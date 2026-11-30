@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 
 import { BookCallCta } from "@/components/book-call-cta";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,14 +8,9 @@ import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
-// Placeholder fonts until the type is chosen in Phase 1.
+// One sans-serif family for headings and body (docs/PLAN.md section 5).
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -31,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />

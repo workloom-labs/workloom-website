@@ -22,7 +22,7 @@ export function PagePlaceholder({
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-16">
       <p className="text-sm text-muted-foreground">Placeholder page</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="mt-2 text-4xl font-semibold sm:text-5xl lg:text-6xl">
         {title}
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">{purpose}</p>
