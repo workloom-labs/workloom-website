@@ -114,7 +114,7 @@ Changes to the other founder's files go through them in the pull request.
 Done when: each founder has merged one small PR the other approved, and the preview link loads.
 
 ### Phase 1 — Content and design (Days 2–3)
-- [ ] Services copy and FAQ (Eshan)
+- [x] Services copy and FAQ (Eshan)
 - [ ] Write-ups for Eshan's four projects + 30–60 s demo videos (Eshan)
 - [ ] Wireframes for Home and Work; homepage copy; Apoorva's project write-ups; both founders' bios and photos (Apoorva)
 - [ ] Review each other's copy (both)
