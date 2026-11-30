@@ -46,7 +46,7 @@ Ask which founder you are working for if it isn't clear. Changes to the other fo
 - `cacheComponents` is on: data is dynamic by default. Read the bundled docs in `node_modules/next/dist/docs/` before using caching, `params`, `Date`/`Math.random()` in render, or `generateStaticParams`; with Cache Components, `generateStaticParams` must return at least one param.
 - `typedRoutes` is on: internal `href`s are type-checked. Shared nav and the booking link live in `lib/site.ts`.
 - Add shadcn components with `npx shadcn@latest add <name>`. They land in `components/ui/`. Class merging uses the `cn` package via `@/lib/utils`.
-- Theme tokens are CSS variables in `app/globals.css`. Styling stays neutral until the Phase 1 design is agreed; then change the tokens rather than hard-coding colours.
+- Theme tokens are CSS variables in `app/globals.css`. The look is dark, magical and 3D (plan section 5): change the tokens rather than hard-coding colours, and reuse the effect classes there (`text-magic`, `glass`, `reveal`, `rise`, `btn-glow`, `tilt-card`). Follow the motion rules in section 5 so effects never cost the Lighthouse 90+ score.
 - Project write-ups: one markdown file per project in `content/projects/`, copied from `_template.md`. `lib/projects.ts` validates the frontmatter with zod and throws on bad files, so the build fails instead of the page breaking. Files starting with `_` and `draft: true` entries are skipped.
 
 ## Commands
