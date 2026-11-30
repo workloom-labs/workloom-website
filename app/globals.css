@@ -261,16 +261,51 @@
   box-shadow: 0 0 36px -4px var(--glow-violet);
 }
 
-/* Infinite marquee for the tools strip. */
-.marquee {
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+/* Tools on a spinning 3D ring. Each <li> sets --i, the <ul> sets --n. */
+.tool-ring-stage {
+  --r: 260px;
+  --pill: 7rem;
+  display: grid;
+  place-items: center;
+  height: 7rem;
+  overflow: hidden;
+  perspective: 1200px;
+  mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
 }
-.marquee-track {
-  animation: marquee 28s linear infinite;
+@media (min-width: 640px) {
+  .tool-ring-stage {
+    --r: 440px;
+    --pill: 9rem;
+    height: 8rem;
+  }
 }
-@keyframes marquee {
+.tool-ring {
+  position: relative;
+  width: var(--pill);
+  height: 2.75rem;
+  transform-style: preserve-3d;
+  animation: ring-spin 30s linear infinite;
+}
+.tool-ring > li {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));
+  backface-visibility: hidden;
+  box-shadow: 0 0 24px -8px var(--glow-violet);
+}
+/* Pushed back by its radius so the front pill sits at normal size, and
+   lifted to undo the drop caused by the tilt. */
+@keyframes ring-spin {
+  from {
+    transform: translateY(calc(var(--r) * -0.1)) translateZ(calc(var(--r) * -1))
+      rotateX(-6deg) rotateY(0deg);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translateY(calc(var(--r) * -0.1)) translateZ(calc(var(--r) * -1))
+      rotateX(-6deg) rotateY(-360deg);
   }
 }
 
