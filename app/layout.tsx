@@ -26,9 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${geistSans.variable} dark h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <div className="aurora" aria-hidden="true" />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <BookCallCta />

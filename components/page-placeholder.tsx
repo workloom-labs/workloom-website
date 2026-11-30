@@ -20,18 +20,22 @@ export function PagePlaceholder({
   children,
 }: PagePlaceholderProps) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16">
-      <p className="text-sm text-muted-foreground">Placeholder page</p>
-      <h1 className="mt-2 text-4xl font-semibold sm:text-5xl lg:text-6xl">
+    <div className="mx-auto w-full max-w-6xl px-4 py-20">
+      <p className="rise text-sm text-muted-foreground">Placeholder page</p>
+      <h1 className="text-magic mt-2 w-fit text-4xl font-semibold sm:text-5xl lg:text-6xl">
         {title}
       </h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">{purpose}</p>
-      <h2 className="mt-8 text-sm font-medium">Will include</h2>
-      <ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">
+      <p className="rise mt-4 max-w-2xl text-lg text-muted-foreground">
+        {purpose}
+      </p>
+      <div className="glass reveal mt-10 max-w-2xl rounded-2xl p-6">
+      <h2 className="text-sm font-medium">Will include</h2>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
         {mustInclude.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
+      </div>
       {children}
     </div>
   );
