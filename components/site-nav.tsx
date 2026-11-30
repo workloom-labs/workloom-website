@@ -63,7 +63,10 @@ export function SiteNav({ pathname }: { pathname: string | null }) {
             );
           })}
         </ul>
-        <Link href={siteConfig.bookCall.href} className={buttonVariants()}>
+        <Link
+          href={siteConfig.bookCall.href}
+          className={buttonVariants({ className: "btn-glow rounded-full px-4" })}
+        >
           Book a call
         </Link>
       </nav>
@@ -88,7 +91,7 @@ export function SiteNav({ pathname }: { pathname: string | null }) {
         id={menuId}
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b bg-background shadow-sm md:hidden"
+        className="absolute inset-x-0 top-full border-b bg-background/95 shadow-lg backdrop-blur-xl md:hidden"
       >
         <ul className="mx-auto flex max-w-5xl flex-col px-4 py-2">
           {siteConfig.mainNav.map((item) => {
@@ -112,7 +115,10 @@ export function SiteNav({ pathname }: { pathname: string | null }) {
             <Link
               href={siteConfig.bookCall.href}
               onClick={() => setOpen(false)}
-              className={buttonVariants({ size: "lg", className: "w-full" })}
+              className={buttonVariants({
+                size: "lg",
+                className: "btn-glow h-11 w-full rounded-full",
+              })}
             >
               {siteConfig.bookCall.label}
             </Link>

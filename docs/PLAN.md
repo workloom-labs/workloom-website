@@ -17,6 +17,7 @@ This is the source of truth for building the Workloom Labs website. Read it befo
 - Never commit secrets. API keys live in `.env.local`; keep `.env.example` up to date with empty values.
 - Every page works at 375 px wide (most first visits come from LinkedIn or WhatsApp on phones).
 - Lighthouse performance 90+ on the homepage.
+- Every animation respects `prefers-reduced-motion`.
 - Every page ends with a "Book a free 20-minute call" button.
 - Tool names (Claude, OpenAI, n8n, LangChain, Python, Databricks) appear as text, not as logos we don't have rights to.
 - Small pull requests on `feat/*` branches. No direct pushes to `main` (a ruleset enforces this).
@@ -64,11 +65,20 @@ Each write-up: the problem, what we built, the stack, a live link or 30–60 sec
 
 ## 5. Design direction
 
-Decided in Phase 1 with `ui-ux-pro-max`; until then keep styling neutral. Starting brief:
-- Clean and confident: lots of white space, one accent colour, real screenshots instead of stock AI art
-- Colours: dark navy or near-black text, one accent, light grey section backgrounds
-- Type: one sans-serif family; large headings (48–60 px desktop), 16–18 px body
-- Visuals: screenshots and short recordings of our own builds, simple workflow diagrams, real founder photos
+**Direction: dark, magical, 3D.** Decided in Phase 1 (Eshan proposed; Apoorva to confirm in review). The site should feel like the AI work we sell: alive, a bit of magic, still easy to read.
+- Colours: deep midnight background, near-white text, one violet accent for buttons and links. Three glow colours (violet, cyan, pink) are used only for light effects: aurora background, the 3D orb, gradient headline words. All tokens live in `app/globals.css`.
+- 3D and motion:
+  - Homepage hero: an interactive 3D orb (hand-written WebGL shader in `components/hero-orb.tsx`) that follows the pointer
+  - Offer cards tilt in 3D towards the pointer and glow under it
+  - Slow aurora drifting behind every page; sections fade up on scroll; shimmering gradient on key words
+  - Tools strip scrolls as a marquee (plain text, never logos)
+- Motion rules (keep the magic from hurting speed or readability):
+  - No 3D libraries (three.js etc.) unless the homepage stays at Lighthouse 90+ with them
+  - 3D starts only after the page has painted, pauses off screen and in background tabs, and drops resolution on phones
+  - `prefers-reduced-motion` turns every animation off; WebGL failure falls back to a CSS orb
+  - Never animate the main headline's opacity (it is the LCP element)
+- Type: one sans-serif family (Geist); large headings (48–60 px desktop), 16–18 px body
+- Visuals: screenshots and short recordings of our own builds, simple workflow diagrams, real founder photos, on frosted-glass cards
 - Studio sites to learn from (don't copy): DEV.co, Groovy Web, n8n Lab, Ryan & Matt Data Science
 
 ## 6. Tech stack
@@ -76,6 +86,7 @@ Decided in Phase 1 with `ui-ux-pro-max`; until then keep styling neutral. Starti
 | Need | Tool |
 | --- | --- |
 | Framework | Next.js (App Router, TypeScript strict) + Tailwind CSS + shadcn/ui |
+| 3D and motion | Hand-written WebGL shader for the hero; CSS for tilt, aurora, scroll reveal and marquee (no animation libraries) |
 | Hosting | Vercel (check the free Hobby plan allows a business site before launch; Netlify or Cloudflare Pages are free alternatives) |
 | Booking | Cal.com embed |
 | Lead routing | Contact form → API route → n8n webhook → email + Google Sheet |
@@ -114,6 +125,7 @@ Changes to the other founder's files go through them in the pull request.
 Done when: each founder has merged one small PR the other approved, and the preview link loads.
 
 ### Phase 1 — Content and design (Days 2–3)
+- [x] Design direction: dark, magical, 3D theme; 3D hero orb, tilt cards, aurora, scroll reveal (Eshan; Apoorva confirms in review)
 - [x] Services copy and FAQ (Eshan)
 - [ ] Write-ups for Eshan's four projects + 30–60 s demo videos (Eshan)
 - [ ] Wireframes for Home and Work; homepage copy; Apoorva's project write-ups; both founders' bios and photos (Apoorva)
