@@ -126,7 +126,7 @@ Done when: each founder has merged one small PR the other approved, and the prev
 
 ### Phase 1 — Content and design (Days 2–3)
 - [x] Design direction: dark, magical, 3D theme; 3D hero orb, tilt cards, aurora, scroll reveal (Eshan; Apoorva confirms in review)
-- [ ] Services copy and FAQ (Eshan)
+- [x] Services copy and FAQ (Eshan)
 - [ ] Write-ups for Eshan's four projects + 30–60 s demo videos (Eshan)
 - [ ] Wireframes for Home and Work; homepage copy; Apoorva's project write-ups; both founders' bios and photos (Apoorva)
 - [ ] Review each other's copy (both)
