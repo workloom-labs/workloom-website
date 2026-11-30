@@ -63,14 +63,23 @@ export default function HomePage() {
       </section>
 
       {/* 6. Tools we use (text only) */}
-      <section aria-label="Tools we use" className="marquee overflow-hidden border-y py-5">
-        <div className="marquee-track flex w-max gap-12 pr-12 text-lg font-medium text-muted-foreground">
+      <section aria-label="Tools we use" className="tool-ring-stage">
+        <ul
+          className="tool-ring"
+          style={{ "--n": tools.length * 2 } as React.CSSProperties}
+        >
+          {/* Two laps of the list so the ring looks full; the second is hidden from screen readers. */}
           {[...tools, ...tools].map((tool, i) => (
-            <span key={i} aria-hidden={i >= tools.length ? true : undefined}>
+            <li
+              key={i}
+              aria-hidden={i >= tools.length ? true : undefined}
+              style={{ "--i": i } as React.CSSProperties}
+              className="glass rounded-full text-base font-medium sm:text-lg"
+            >
               {tool}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* 3. Offers */}

@@ -71,7 +71,7 @@ Each write-up: the problem, what we built, the stack, a live link or 30–60 sec
   - Homepage hero: an interactive 3D orb (hand-written WebGL shader in `components/hero-orb.tsx`) that follows the pointer
   - Offer cards tilt in 3D towards the pointer and glow under it
   - Slow aurora drifting behind every page; sections fade up on scroll; shimmering gradient on key words
-  - Tools strip scrolls as a marquee (plain text, never logos)
+  - Tools spin round on a 3D ring (plain text, never logos)
 - Motion rules (keep the magic from hurting speed or readability):
   - No 3D libraries (three.js etc.) unless the homepage stays at Lighthouse 90+ with them
   - 3D starts only after the page has painted, pauses off screen and in background tabs, and drops resolution on phones

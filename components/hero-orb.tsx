@@ -39,16 +39,16 @@ float smin(float a, float b, float k) {
 }
 
 float map(vec3 p) {
-  p.xz *= rot(uTime * 0.15 + uMouse.x * 0.8);
-  p.yz *= rot(uMouse.y * 0.5);
-  float wobble = sin(3.0 * p.x + uTime) * sin(3.0 * p.y + uTime * 1.3) * sin(3.0 * p.z + uTime * 0.7);
+  p.xz *= rot(uTime * 0.5 + uMouse.x * 0.8);
+  p.yz *= rot(sin(uTime * 0.3) * 0.35 + uMouse.y * 0.5);
+  float wobble = sin(3.0 * p.x + uTime * 1.4) * sin(3.0 * p.y + uTime * 1.8) * sin(3.0 * p.z + uTime);
   float d = length(p) - 1.0 + 0.09 * wobble;
   for (int i = 0; i < 3; i++) {
     float fi = float(i);
     vec3 o = vec3(
-      sin(uTime * 0.55 + fi * 2.1),
-      cos(uTime * 0.45 + fi * 1.7),
-      sin(uTime * 0.35 + fi * 2.9)
+      sin(uTime * 1.1 + fi * 2.1),
+      cos(uTime * 0.9 + fi * 1.7),
+      sin(uTime * 0.7 + fi * 2.9)
     ) * 1.1;
     d = smin(d, length(p - o) - 0.3, 0.5);
   }
@@ -136,7 +136,9 @@ export function HeroOrb({ className = "" }: { className?: string }) {
         antialias: false,
         powerPreference: "low-power",
       });
-      if (!gl) return;
+      // A canvas whose context was lost (driver reset, or an earlier mount
+      // during hot reload) can't draw again: keep the CSS orb.
+      if (!gl || gl.isContextLost()) return;
 
       const vs = compile(gl, gl.VERTEX_SHADER, VERTEX);
       const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
@@ -186,23 +188,48 @@ export function HeroOrb({ className = "" }: { className?: string }) {
         target.y = (event.clientY / window.innerHeight) * 2 - 1;
       };
 
+      let checked = false;
+      let healthy = true;
       const draw = (time: number) => {
+        if (!healthy) return;
         mouse.x += (target.x - mouse.x) * 0.05;
         mouse.y += (target.y - mouse.y) * 0.05;
         gl.uniform1f(uTime, time / 1000);
         gl.uniform2f(uMouse, mouse.x, mouse.y);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        canvas.dataset.ready = "true";
+        if (!checked) {
+          // One-time sanity check: the centre pixel is part of the orb and
+          // must be coloured. Solid white means a broken GPU path, so we keep
+          // the CSS orb instead of showing a white disc.
+          checked = true;
+          const px = new Uint8Array(4);
+          gl.readPixels(
+            canvas.width >> 1,
+            canvas.height >> 1,
+            1,
+            1,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            px,
+          );
+          healthy = !(px[0]! > 240 && px[1]! > 240 && px[2]! > 240);
+          if (!healthy) {
+            pause();
+            return;
+          }
+        }
+        if (healthy) canvas.dataset.ready = "true";
       };
 
       let frame = 0;
       let onScreen = true;
       const loop = (time: number) => {
         draw(time);
-        frame = requestAnimationFrame(loop);
+        frame = healthy ? requestAnimationFrame(loop) : 0;
       };
       const play = () => {
-        if (frame || reduceMotion || !onScreen || document.hidden) return;
+        if (frame || !healthy || reduceMotion || !onScreen || document.hidden)
+          return;
         frame = requestAnimationFrame(loop);
       };
       const pause = () => {
@@ -224,19 +251,30 @@ export function HeroOrb({ className = "" }: { className?: string }) {
       visibility.observe(canvas);
 
       const onVisibilityChange = () => (document.hidden ? pause() : play());
+      // GPU reset or driver crash: hide the canvas, show the CSS orb.
+      const onContextLost = () => {
+        healthy = false;
+        pause();
+        delete canvas.dataset.ready;
+      };
+
       document.addEventListener("visibilitychange", onVisibilityChange);
       window.addEventListener("pointermove", onPointer, { passive: true });
+      canvas.addEventListener("webglcontextlost", onContextLost);
 
       if (reduceMotion) draw(4000);
       else play();
 
+      // No loseContext() here: React reuses this canvas on remount (Strict
+      // Mode, hot reload), and a lost context would leave it blank for good.
       cleanup = () => {
         pause();
         resizeObserver.disconnect();
         visibility.disconnect();
         document.removeEventListener("visibilitychange", onVisibilityChange);
         window.removeEventListener("pointermove", onPointer);
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        canvas.removeEventListener("webglcontextlost", onContextLost);
+        delete canvas.dataset.ready;
       };
     };
 
