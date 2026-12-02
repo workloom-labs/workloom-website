@@ -54,12 +54,21 @@ This is the source of truth for building the Workloom Labs website. Read it befo
 7. FAQ: price, timeline, who owns the code, what happens after launch
 8. Final call-to-action band with the booking button
 
-**Projects for the Work page** (one markdown file each in `content/projects/`):
-- Commit It — published Chrome extension (Chrome Web Store)
-- Medical RAG chatbot — LangChain, vector DB, Flask
-- Job-match agent — CV upload, top matches, Excel export
-- Financial anomaly detection on journal entries — SQL, Python, Power BI, Streamlit
-- Apoorva's projects — to be added by Apoorva in the same format
+**Projects for the Work page** (one markdown file each in `content/projects/<slug>.md`, shown at `/work/<slug>`):
+
+| Project | Slug | Owner | Notes |
+| --- | --- | --- | --- |
+| Commit It | `commit-it` | Eshan | Published Chrome extension (Chrome Web Store) |
+| Medical RAG chatbot | `medical-rag-chatbot` | Eshan | LangChain, vector DB, Flask |
+| Job-match agent | `job-match-agent` | Eshan | CV upload, top matches, Excel export; Automation example |
+| Financial anomaly detection on journal entries | `financial-anomaly-detection` | Eshan | SQL, Python, Power BI, Streamlit |
+| Portfolio website | `portfolio-website` | Eshan | AI Website Sprint example |
+| WealthIQ | `wealthiq` | Eshan | AI Assistant + website example |
+| Apoorva's portfolio website | `apoorva-portfolio-website` | Apoorva | AI Website Sprint example |
+| Thread Forge | `thread-forge` | Apoorva | Automation example |
+| Crunch | `crunch` | Apoorva | |
+| MediSage | `medisage` | Apoorva | |
+| Civic Pulse | `civic-pulse` | Apoorva | |
 
 Each write-up: the problem, what we built, the stack, a live link or 30–60 second video.
 
