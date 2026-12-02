@@ -28,6 +28,8 @@ order: 1
 
 Eshan's [portfolio website](/work/portfolio-website) ([see it live](https://eshan-kumar-jain.github.io/My-Portfolio-Website)): an animated hero, a tech stack grouped by category, featured project cards with live demo links, a light/dark switch and a floating navigation dock. This website was built the same way, with AI-assisted coding.
 
+Apoorva's [portfolio website](/work/apoorva-portfolio-website) ([see it live](https://www.apoorvakumartech.com/)): an animated intro, a light/dark switch and a full detail page for each of 20+ projects, on its own domain.
+
 ## A good fit if
 
 - Your current site is outdated, slow or missing

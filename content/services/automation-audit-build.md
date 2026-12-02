@@ -31,6 +31,8 @@ order: 3
 
 Our [job-match agent](/work/job-match-agent) turns a slow manual task into one step: upload a CV, get the top matching jobs, and export them to Excel.
 
+[Thread Forge](/work/thread-forge) runs a team's project board from its Discord chat: messages become tasks, tasks go to the right person, and GitHub commits close them, with no manual updates.
+
 ## A good fit if
 
 - Someone on your team copies data between tools by hand
